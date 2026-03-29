@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Savage Productions — Services</title>
+<!-- 
+  PROXIMA NOVA LOADING:
+  Option A (Adobe Fonts — recommended, free with Creative Cloud):
+    1. Go to fonts.adobe.com → find Proxima Nova → Create Web Project
+    2. Replace the <link> below with your kit embed code
+  Option B: If using CodePen, add the Adobe Fonts kit URL in Settings → CSS → External Stylesheets
+-->
+<link rel="stylesheet" href="https://use.typekit.net/iqx6ryb.css">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #ffffff;
+    --card-bg: #ffffff;
+    --card-border: #e4e2de;
+    --card-featured-bg: #faf8f5;
+    --card-featured-border: #c9a96e;
+    --accent: #b8935a;
+    --accent-hover: #a6813e;
+    --accent-soft: rgba(184, 147, 90, 0.08);
+    --text-primary: #1a1a1a;
+    --text-secondary: #636058;
+    --text-muted: #9e9a93;
+    --font: 'proxima-nova', 'Proxima Nova', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font);
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 24px 80px;
+  }
+
+  /* ---- Header ---- */
+  .section-header {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+
+  .section-label {
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .section-title {
+    font-weight: 300;
+    font-size: clamp(30px, 5vw, 44px);
+    line-height: 1.2;
+    color: var(--text-primary);
+    margin-bottom: 14px;
+    letter-spacing: -0.3px;
+  }
+
+  .section-subtitle {
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--text-secondary);
+    max-width: 520px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  /* ---- Grid ---- */
+  .tiers {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+
+  @media (max-width: 860px) {
+    .tiers {
+      grid-template-columns: 1fr;
+      max-width: 480px;
+      margin: 0 auto;
+      gap: 20px;
+    }
+  }
+
+  /* ---- Cards ---- */
+  .tier-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 38px 30px 34px;
+    position: relative;
+    transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                border-color 0.3s ease,
+                box-shadow 0.35s ease;
+  }
+
+  .tier-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.06);
+    border-color: #ccc9c3;
+  }
+
+  .tier-card.featured {
+    background: var(--card-featured-bg);
+    border-color: rgba(201, 169, 110, 0.4);
+  }
+
+  .tier-card.featured:hover {
+    border-color: var(--card-featured-border);
+    box-shadow: 0 12px 40px rgba(184, 147, 90, 0.1);
+  }
+
+  /* ---- Badge ---- */
+  .tier-badge {
+    position: absolute;
+    top: -1px;
+    right: 28px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    padding: 5px 13px 6px;
+    border-radius: 0 0 5px 5px;
+  }
+
+  /* ---- Card content ---- */
+  .tier-name {
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+
+  .featured .tier-name {
+    color: var(--accent);
+  }
+
+  .tier-headline {
+    font-weight: 300;
+    font-size: 24px;
+    line-height: 1.3;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    letter-spacing: -0.2px;
+  }
+
+  .tier-desc {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin-bottom: 26px;
+  }
+
+  /* ---- Divider ---- */
+  .tier-divider {
+    height: 1px;
+    background: var(--card-border);
+    margin-bottom: 22px;
+  }
+
+  .featured .tier-divider {
+    background: rgba(184, 147, 90, 0.2);
+  }
+
+  /* ---- Features ---- */
+  .tier-includes {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+
+  .tier-features {
+    list-style: none;
+    margin-bottom: 30px;
+  }
+
+  .tier-features li {
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    padding: 6px 0;
+    padding-left: 20px;
+    position: relative;
+  }
+
+  .tier-features li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 12px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    border: 1.5px solid var(--card-border);
+  }
+
+  .featured .tier-features li::before {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .tier-features li strong {
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+
+  /* ---- CTA ---- */
+  .tier-cta {
+    display: block;
+    width: 100%;
+    padding: 13px 24px;
+    font-family: var(--font);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    border: none;
+  }
+
+  .tier-cta.outline {
+    background: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--card-border);
+  }
+
+  .tier-cta.outline:hover {
+    border-color: var(--text-muted);
+    background: rgba(0,0,0,0.02);
+  }
+
+  .tier-cta.primary {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .tier-cta.primary:hover {
+    background: var(--accent-hover);
+    box-shadow: 0 6px 24px rgba(184, 147, 90, 0.2);
+  }
+
+  /* ---- Footer note ---- */
+  .packages-note {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  .packages-note a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(184, 147, 90, 0.35);
+    transition: border-color 0.2s;
+  }
+
+  .packages-note a:hover {
+    border-bottom-color: var(--accent);
+  }
+
+  /* ---- Entrance animation ---- */
+  .tier-card {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  }
+
+  .tier-card:nth-child(1) { animation-delay: 0.1s; }
+  .tier-card:nth-child(2) { animation-delay: 0.22s; }
+  .tier-card:nth-child(3) { animation-delay: 0.34s; }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    opacity: 0;
+    animation: fadeUp 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="section-header">
+    <span class="section-label">Social Content Packages</span>
+    <h2 class="section-title">Built for Your Brand</h2>
+    <p class="section-subtitle">Professional short-form content, filmed on location with high-resolution mirrorless camera equipment and delivered ready to post.</p>
+  </div>
+
+  <div class="tiers">
+
+    <!-- Starter -->
+    <div class="tier-card">
+      <div class="tier-name">Starter</div>
+      <h3 class="tier-headline">Content Boost</h3>
+      <p class="tier-desc">For brands that want a simple, polished short-form content boost.</p>
+      <div class="tier-divider"></div>
+      <div class="tier-includes">What's included</div>
+      <ul class="tier-features">
+        <li><strong>1 hour</strong> on-site filming</li>
+        <li><strong>2 edited vertical reels</strong> (up to 45s each)</li>
+        <li>Clean edit with <strong>standard colour correction</strong></li>
+        <li>Basic <strong>audio cleanup</strong></li>
+        <li>Delivered in <strong>9:16 format</strong></li>
+        <li><strong>1 round</strong> of amendments per reel</li>
+        <li>Delivery within <strong>5 working days</strong></li>
+      </ul>
+      <a href="#" class="tier-cta outline">Get a Quote</a>
+    </div>
+
+    <!-- Growth (Featured) -->
+    <div class="tier-card featured">
+      <div class="tier-badge">Most Popular</div>
+      <div class="tier-name">Growth</div>
+      <h3 class="tier-headline">Content &amp; Consistency</h3>
+      <p class="tier-desc">For businesses that want more content variety and stronger consistency.</p>
+      <div class="tier-divider"></div>
+      <div class="tier-includes">What's included</div>
+      <ul class="tier-features">
+        <li><strong>2 hours</strong> on-site filming</li>
+        <li><strong>4 edited vertical reels</strong> (up to 45s each)</li>
+        <li>Clean edit with <strong>standard colour correction</strong></li>
+        <li>Basic <strong>audio cleanup</strong></li>
+        <li>Optional <strong>on-screen captions</strong></li>
+        <li>Delivered in <strong>9:16 format</strong></li>
+        <li><strong>1 round</strong> of amendments per reel</li>
+        <li>Delivery within <strong>5 working days</strong></li>
+      </ul>
+      <a href="#" class="tier-cta primary">Get a Quote</a>
+    </div>
+
+    <!-- Monthly Partnership -->
+    <div class="tier-card">
+      <div class="tier-name">Monthly</div>
+      <h3 class="tier-headline">Content Partnership</h3>
+      <p class="tier-desc">For brands that want consistent monthly content without booking ad hoc every time.</p>
+      <div class="tier-divider"></div>
+      <div class="tier-includes">What's included</div>
+      <ul class="tier-features">
+        <li><strong>4 hours</strong> filming per month</li>
+        <li><strong>8 edited vertical reels</strong> (up to 45s each)</li>
+        <li><strong>Standard colour correction</strong> included</li>
+        <li><strong>Audio cleanup</strong> included</li>
+        <li><strong>On-screen captions</strong> included</li>
+        <li><strong>Priority turnaround</strong></li>
+        <li><strong>2 rounds</strong> of amendments per reel</li>
+        <li>Optional <strong>monthly planning call</strong></li>
+      </ul>
+      <a href="#" class="tier-cta outline">Get a Quote</a>
+    </div>
+
+  </div>
+
+  <p class="packages-note">
+    All packages are tailored to your needs. Travel costs may apply depending on location.<br>
+    Looking for something different? <a href="#">Get in touch</a> and we'll build a package around you.
+  </p>
+
+</div>
+</body>
+</html>
